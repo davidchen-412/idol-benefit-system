@@ -1,5 +1,6 @@
 import os
 import sqlite3
+import subprocess
 import sys
 import pandas as pd
 import streamlit as st
@@ -10,6 +11,21 @@ def ensure_db_initialized(db_path="idol_benefits.db"):
     import init_db
 
     init_db.init_database(db_path)
+
+
+@st.cache_data
+def get_db_last_updated(target_file="idol_benefits.db"):
+  try:
+    date_str = subprocess.check_output(
+        ["git", "log", "-1", "--format=%cd", "--date=short", target_file],
+        stderr=subprocess.DEVNULL,
+        text=True,
+    ).strip()
+    if date_str:
+      return date_str
+  except Exception:
+    pass
+  return "2026-12-17"
 
 
 @st.dialog("資料與隱私")
@@ -246,6 +262,7 @@ def main():
   col_left, col_right = st.columns([4, 1], vertical_alignment="center")
   with col_left:
     st.markdown("🎤 **台灣日系地下偶像拍券／特典點數使用規則資料庫查詢系統**")
+    st.caption(f"資料最後更新日期：{get_db_last_updated()}")
   with col_right:
     if st.button("資料與隱私", key="open_privacy_dialog"):
       show_info_and_privacy_dialog()
