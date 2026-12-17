@@ -16,7 +16,7 @@ def ensure_db_initialized(db_path="idol_benefits.db"):
 def show_info_and_privacy_dialog():
   st.markdown(
       """
-      本系統（臺灣日系地下偶像拍券／特典券點數使用規則資料庫查詢系統）由 **陳宥霖（David）** 整理建檔，僅供粉絲行前參考與特典點數／預算比價使用。
+      本系統（台灣日系地下偶像拍券／特典點數使用規則資料庫查詢系統）由 **davidchen412** 整理建檔，僅供粉絲行前參考與特典點數／預算比價使用。
 
       **資料整理與來源說明**
       * 拍券價格、集點規則、特典兌換項目與初見優惠等資訊，皆來自各偶像團體／個人偶像官方社群公告、Idol Maps 公開資訊及現場物販／實體券面核對彙整，相關名稱與規則歸各所屬團體或營運單位所有。
@@ -245,7 +245,7 @@ def main():
   st.divider()
   col_left, col_right = st.columns([4, 1], vertical_alignment="center")
   with col_left:
-    st.markdown("🎀 **臺灣日系地下偶像拍券／特典券點數使用規則資料庫查詢系統**")
+    st.markdown("🎀 **台灣日系地下偶像拍券／特典點數使用規則資料庫查詢系統**")
   with col_right:
     if st.button("資料與隱私", key="open_privacy_dialog"):
       show_info_and_privacy_dialog()
