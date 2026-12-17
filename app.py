@@ -245,7 +245,7 @@ def main():
   st.divider()
   col_left, col_right = st.columns([4, 1], vertical_alignment="center")
   with col_left:
-    st.markdown("🎀 **台灣日系地下偶像拍券／特典點數使用規則資料庫查詢系統**")
+    st.markdown("🎤 **台灣日系地下偶像拍券／特典點數使用規則資料庫查詢系統**")
   with col_right:
     if st.button("資料與隱私", key="open_privacy_dialog"):
       show_info_and_privacy_dialog()
