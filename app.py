@@ -12,6 +12,23 @@ def ensure_db_initialized(db_path="idol_benefits.db"):
     init_db.init_database(db_path)
 
 
+@st.dialog("資料與隱私")
+def show_info_and_privacy_dialog():
+  st.markdown(
+      """
+      本系統（臺灣日系地下偶像拍券／特典券點數使用規則資料庫查詢系統）由 **陳宥霖（David）** 整理建檔，僅供粉絲行前參考與特典點數／預算比價使用。
+
+      **資料整理與來源說明**
+      * 拍券價格、集點規則、特典兌換項目與初見優惠等資訊，皆來自各偶像團體／個人偶像官方社群公告、Idol Maps 公開資訊及現場物販／實體券面核對彙整，相關名稱與規則歸各所屬團體或營運單位所有。
+      * 地下偶像團體之物販與特典規則可能隨活動或營運調整而變動，實際兌換請以各團體官方最新公告及現場物販為準，本系統不保證資料之即時性與完整性。
+
+      **隱私與使用聲明**
+      * 本查詢系統無需登入帳號，亦不會蒐集或儲存您的個人身分資料與查詢紀錄。
+      * 程式碼依專案 `LICENSE`（MIT License）授權釋出，歡迎作為學習與技術交流參考，使用或修改時請保留原作者標註。
+      """
+  )
+
+
 def main():
   st.set_page_config(
       page_title="台灣日系地下偶像拍券/特典點數使用規則查詢系統",
@@ -30,8 +47,8 @@ def main():
   conn = sqlite3.connect(db_path)
   st.title("🎤 台灣日系地下偶像拍券/特典點數使用規則查詢系統")
   st.markdown(
-    "本站資料蒐集現以人工更新為主，所有資料(實際拍券價格、特典兌換規則等)請以各偶像(團體/個人)之官方公告及物販現場為準"
-)
+      "本站資料蒐集現以人工更新為主，所有資料(實際拍券價格、特典兌換規則等)請以各偶像(團體/個人)之官方公告及物販現場為準"
+  )
 
   df_cats = pd.read_sql("SELECT * FROM categories", conn)
   if df_cats.empty:
@@ -194,7 +211,10 @@ def main():
     sql_join += " ORDER BY r.required_amount ASC"
 
     df_search = pd.read_sql(sql_join, conn, params=params)
-    st.write(f"共找到 **{len(df_search)}** 筆符合條件的特典兌換項目 (欄位可上下移動且可從最上方調整各欄位的寬度，也可點選下方表格看完整內容)：")
+    st.write(
+        f"共找到 **{len(df_search)}** 筆符合條件的特典兌換項目"
+        " (欄位可上下移動且可從最上方調整各欄位的寬度，也可點選下方表格看完整內容)："
+    )
     st.dataframe(df_search, use_container_width=True, hide_index=True)
 
   # === Tab 3: 初見無料與特別優惠速查 ===
@@ -203,7 +223,7 @@ def main():
     st.markdown(
         "欄位可上下左右移動且可從最上方調整各欄位的寬度，也可點選下方表格看完整內容"
     )
-    
+
     df_offers = pd.read_sql(
         """
         SELECT 
@@ -221,6 +241,15 @@ def main():
 
   conn.close()
 
+  # === 網站最下方頁尾 ===
+  st.divider()
+  col_left, col_right = st.columns([4, 1], vertical_alignment="center")
+  with col_left:
+    st.markdown("🎀 **臺灣日系地下偶像拍券／特典券點數使用規則資料庫查詢系統**")
+  with col_right:
+    if st.button("資料與隱私", key="open_privacy_dialog"):
+      show_info_and_privacy_dialog()
+
 
 if __name__ == "__main__":
   try:
@@ -234,5 +263,3 @@ if __name__ == "__main__":
       sys.exit(stcli.main())
   except ImportError:
     print("Please install required packages: pip install streamlit pandas")
-
-
